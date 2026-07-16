@@ -1,0 +1,14 @@
+{
+  "previous": [
+    {"step_id": 1, "step_name": "Landing Page Visits", "value": 10000, "period_start": "2026-07-06", "period_end": "2026-07-12"},
+    {"step_id": 2, "step_name": "Form Opens", "value": 6000, "period_start": "2026-07-06", "period_end": "2026-07-12"},
+    {"step_id": 3, "step_name": "Form Submissions", "value": 3000, "period_start": "2026-07-06", "period_end": "2026-07-12"},
+    {"step_id": 4, "step_name": "Completed Registrations", "value": 1500, "period_start": "2026-07-06", "period_end": "2026-07-12"}
+  ],
+  "current": [
+    {"step_id": 1, "step_name": "Landing Page Visits", "value": 8500, "period_start": "2026-07-13", "period_end": "2026-07-19"},
+    {"step_id": 2, "step_name": "Form Opens", "value": 5100, "period_start": "2026-07-13", "period_end": "2026-07-19"},
+    {"step_id": 3, "step_name": "Form Submissions", "value": 2550, "period_start": "2026-07-13", "period_end": "2026-07-19"},
+    {"step_id": 4, "step_name": "Completed Registrations", "value": 1275, "period_start": "2026-07-13", "period_end": "2026-07-19"}
+  ]
+}

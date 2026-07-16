@@ -1,0 +1,63 @@
+funnel_id: example_registration
+funnel_name: Example Registration Funnel
+version: 1
+
+database:
+  db_type: postgresql
+  host: db.example.internal
+  port: 5432
+  database: analytics
+  username_env: FUNNEL_DB_USERNAME
+  password_env: FUNNEL_DB_PASSWORD
+  connect_timeout_seconds: 10
+  readonly: true
+
+periods:
+  timezone: UTC
+  alert_threshold_pct: 10
+  conversion_threshold_pp: 2
+  uniformity_tolerance_pct: 5
+
+steps:
+  - step_id: 1
+    step_name: Landing Page Visits
+    sql: |
+      SELECT COUNT(*) AS value
+      FROM landing_events
+      WHERE event_date BETWEEN :start_date AND :end_date
+  - step_id: 2
+    step_name: Form Opens
+    sql: |
+      SELECT COUNT(*) AS value
+      FROM form_events
+      WHERE event_date BETWEEN :start_date AND :end_date
+  - step_id: 3
+    step_name: Form Submissions
+    sql: |
+      SELECT COUNT(*) AS value
+      FROM submission_events
+      WHERE event_date BETWEEN :start_date AND :end_date
+  - step_id: 4
+    step_name: Completed Registrations
+    sql: |
+      SELECT COUNT(*) AS value
+      FROM registration_events
+      WHERE event_date BETWEEN :start_date AND :end_date
+
+attribution:
+  dimensions:
+    - id: traffic
+      name: Traffic
+      checks:
+        - id: top_volume_change
+          type: threshold_pct
+          metric: step_value_change_pct
+          step_id: 1
+          threshold_pct: 10
+    - id: conversion
+      name: Conversion
+      checks:
+        - id: conversion_rate_drop
+          type: threshold_pp
+          metric: conversion_rate_change_pp
+          threshold_pp: 2

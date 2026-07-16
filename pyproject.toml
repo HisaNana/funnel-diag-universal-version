@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funnel-diag"
+version = "0.1.0"
+description = "Platform-agnostic, configurable traffic-funnel monitoring and diagnosis skill."
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+    "PyYAML>=6.0",
+    "SQLAlchemy>=2.0",
+]
+
+[project.optional-dependencies]
+mysql = ["PyMySQL>=1.1"]
+postgresql = ["psycopg2-binary>=2.9"]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+funnel-diag = "funnel_diag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
